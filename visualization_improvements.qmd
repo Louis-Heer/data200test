@@ -1,0 +1,129 @@
+---
+title: "Visualization Improvements"
+---
+```{r}
+#| include: false
+#| message: false
+#| warning: false
+data("penguins")
+```
+
+```{r}
+#| message: false
+#| warning: false
+library(tidyverse)
+```
+
+## Labs
+
+Add/customize the labels on your plot using the labs() function. You label each part of the graph by adding matching arguments in labs from aes like so
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  labs(
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species" #color is present in aes, so I know that this will give a label for species
+  )
+```
+We can add a title to our graph by adding the title argument to labs
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  labs(
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species",
+    title = "Penguin Bills"
+  )
+```
+
+## Alt Text
+
+To add alt text, you can simply input it as another argument in labs()
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  labs(
+    x = "Bill Length (mm)",
+    y = "Bill Depth (mm)",
+    color = "Species",
+    title = "Penguin Bills",
+    alt = "This Scatterplot shows the variable bill length on the x axis with the variable bill depth on the y axis. Additonally, the species are separated by color to differentiate between them. What we find is that all of the penguins have a positive relationship between bill length and bill depth, but the species have different proportions. The Adelie have short bill lengths in comparison to their depths, the Gentoo have low bill depths in comparison to their lengths, and the Chinstrap have similar bill depths to the Adelie and similar bill lengths to the Gentoo"
+  )
+```
+
+## Themes
+
+You can use many different theme_ functions to change the look of your graph
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  theme_dark() #alternatives to dark include bw, classic, minimal
+```
+
+Use the theme() function to change text size
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +
+  geom_point() +
+  theme(text = element_text(size = 20))
+```
+
+## Colors
+
+## Colorblind Friendly Solutions
+
+By adding into aes() a shape argument that is the same as the color argument, we add another way to differentiate points
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species, shape = species)) +
+  geom_point()
+```
+
+Additionally, you can use a function like scale_color_viridis_d() to automatically set the graph colors to be colorblind friendly
+
+```{r}
+#| warning: false
+ggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species, shape = species)) +
+  geom_point() +
+  scale_color_viridis_d()
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
