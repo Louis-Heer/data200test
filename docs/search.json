@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Data 200 Code",
     "section": "",
-    "text": "This is my temporary description of the website, which will contain r code relevant to the Data 200 class\nAlways run your libraries each time you start working on a document, whether its the first time you’re opening it or if you’re reopening it\n\n#Example for if you're using the tidyverse and bayesrules packages\nlibrary(tidyverse)\nlibrary(bayesrules)\n\nIf you get an error that says that the package can’t be found, make sure they are installed\n\n#Example for installing tidyverse and bayesrules packages\ninstall.packages(\"tidyverse\")\ninstall.packages(\"bayesrules\")\n\nRemember, you can use the ‘?’ code in R to get some information about a function\n\n?ggplot #Example for getting help documentation about ggplot\n\nWhich code would you like to use today?\n\n\n\n\n\n\n\n\n\n\n\n\nNothing’s Here\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\n\n\n\n\n\n\n\n\nggplot\n\n\n\n\n\n\n\n\n\n\nInline Code\n\n\n\n\n\n\n\n\n\n\nMenu Stuff\n\n\n\n\n\n\n\n\n\n\nOperators\n\n\n\n\n\n\n\n\n\n\nReal Page\n\n\n\n\n\n\n\n\n\n\n\n\nRegressions\n\n\n\n\n\n\n\n\n\n\nSummary Stats\n\n\n\n\n\n\n\n\n\n\nVectors and Data Frames\n\n\n\n\n\n\n\n\n\n\nLoading/Viewing my Data\n\n\n\n\n\nNo matching items"
+    "text": "This is my temporary description of the website, which will contain r code relevant to the Data 200 class\nAlways run your libraries each time you start working on a document, whether its the first time you’re opening it or if you’re reopening it\n\n#Example for if you're using the tidyverse and bayesrules packages\nlibrary(tidyverse)\nlibrary(bayesrules)\n\nIf you get an error that says that the package can’t be found, make sure they are installed\n\n#Example for installing tidyverse and bayesrules packages\ninstall.packages(\"tidyverse\")\ninstall.packages(\"bayesrules\")\n\nRemember, you can use the ‘?’ code in R to get some information about a function\n\n?ggplot #Example for getting help documentation about ggplot\n\nWhich code would you like to use today?\n\n\n\n\n\n\n\n\n\n\n\n\nNothing’s Here\n\n\n\n\n\n\n\n\n\n\nAbout\n\n\n\n\n\n\n\n\n\n\nggplot\n\n\n\n\n\n\n\n\n\n\nInline Code\n\n\n\n\n\n\n\n\n\n\nMenu Stuff\n\n\n\n\n\n\n\n\n\n\nOperators\n\n\n\n\n\n\n\n\n\n\nReal Page\n\n\n\n\n\n\n\n\n\n\n\n\nRegressions\n\n\n\n\n\n\n\n\n\n\nSummary Stats\n\n\n\n\n\n\n\n\n\n\nVectors and Data Frames\n\n\n\n\n\n\n\n\n\n\nLoading/Viewing my Data\n\n\n\n\n\n\n\n\n\n\nVisualization Improvements\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "regressions.html",
@@ -229,5 +229,47 @@
     "title": "Bar Plots",
     "section": "Standardized Bar Plot",
     "text": "Standardized Bar Plot\nA standardized bar plot can be used to represent two categorical variables, but it shows only the proportions of the fill variable within the x variable\n\nggplot(data = penguins, aes(x = island, fill = species)) +\n  geom_bar(position = \"fill\")"
+  },
+  {
+    "objectID": "visualization_improvements.html",
+    "href": "visualization_improvements.html",
+    "title": "Visualization Improvements",
+    "section": "",
+    "text": "library(tidyverse)"
+  },
+  {
+    "objectID": "visualization_improvements.html#labs",
+    "href": "visualization_improvements.html#labs",
+    "title": "Visualization Improvements",
+    "section": "Labs",
+    "text": "Labs\nAdd/customize the labels on your plot using the labs() function. You label each part of the graph by adding matching arguments in labs from aes like so\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +\n  geom_point() +\n  labs(\n    x = \"Bill Length (mm)\",\n    y = \"Bill Depth (mm)\",\n    color = \"Species\" #color is present in aes, so I know that this will give a label for species\n  )\n\n\n\n\n\n\n\n\nWe can add a title to our graph by adding the title argument to labs\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +\n  geom_point() +\n  labs(\n    x = \"Bill Length (mm)\",\n    y = \"Bill Depth (mm)\",\n    color = \"Species\",\n    title = \"Penguin Bills\"\n  )"
+  },
+  {
+    "objectID": "visualization_improvements.html#alt-text",
+    "href": "visualization_improvements.html#alt-text",
+    "title": "Visualization Improvements",
+    "section": "Alt Text",
+    "text": "Alt Text\nTo add alt text, you can simply input it as another argument in labs()\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +\n  geom_point() +\n  labs(\n    x = \"Bill Length (mm)\",\n    y = \"Bill Depth (mm)\",\n    color = \"Species\",\n    title = \"Penguin Bills\",\n    alt = \"This Scatterplot shows the variable bill length on the x axis with the variable bill depth on the y axis. Additonally, the species are separated by color to differentiate between them. What we find is that all of the penguins have a positive relationship between bill length and bill depth, but the species have different proportions. The Adelie have short bill lengths in comparison to their depths, the Gentoo have low bill depths in comparison to their lengths, and the Chinstrap have similar bill depths to the Adelie and similar bill lengths to the Gentoo\"\n  )"
+  },
+  {
+    "objectID": "visualization_improvements.html#themes",
+    "href": "visualization_improvements.html#themes",
+    "title": "Visualization Improvements",
+    "section": "Themes",
+    "text": "Themes\nYou can use many different theme_ functions to change the look of your graph\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +\n  geom_point() +\n  theme_dark() #alternatives to dark include bw, classic, minimal\n\n\n\n\n\n\n\n\nUse the theme() function to change text size\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species)) +\n  geom_point() +\n  theme(text = element_text(size = 20))"
+  },
+  {
+    "objectID": "visualization_improvements.html#colors",
+    "href": "visualization_improvements.html#colors",
+    "title": "Visualization Improvements",
+    "section": "Colors",
+    "text": "Colors"
+  },
+  {
+    "objectID": "visualization_improvements.html#colorblind-friendly-solutions",
+    "href": "visualization_improvements.html#colorblind-friendly-solutions",
+    "title": "Visualization Improvements",
+    "section": "Colorblind Friendly Solutions",
+    "text": "Colorblind Friendly Solutions\nBy adding into aes() a shape argument that is the same as the color argument, we add another way to differentiate points\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species, shape = species)) +\n  geom_point()\n\n\n\n\n\n\n\n\nAdditionally, you can use a function like scale_color_viridis_d() to automatically set the graph colors to be colorblind friendly\n\nggplot(data = penguins, aes(x = bill_len, y = bill_dep, color = species, shape = species)) +\n  geom_point() +\n  scale_color_viridis_d()"
   }
 ]
